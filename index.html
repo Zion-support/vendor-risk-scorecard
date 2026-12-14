@@ -1,1 +1,70 @@
-<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><title>Vendor Risk Scorecard</title><meta name="viewport" content="width=device-width,initial-scale=1"><style>body{font-family:system-ui;background:#0d1117;color:#e6edf3;max-width:720px;margin:auto;padding:2rem}h1{color:#58a6ff}a{color:#58a6ff}label{display:block;margin:.4rem 0}select{padding:.4rem}button{background:#1f6feb;color:#fff;border:0;padding:.6rem 1rem;border-radius:8px}#out{margin-top:1rem;background:#161b22;padding:1rem;border-radius:8px;white-space:pre-wrap}</style></head><body><h1>📊 Vendor Risk Scorecard</h1><p>Rate a vendor across 4 dimensions (1=low risk, 5=high risk).</p><label>Security posture <select id="s"><option>1</option><option>2</option><option selected>3</option><option>4</option><option>5</option></select></label><label>Financial stability <select id="f"><option>1</option><option selected>2</option><option>3</option><option>4</option><option>5</option></select></label><label>Compliance <select id="c"><option>1</option><option>2</option><option selected>3</option><option>4</option><option>5</option></select></label><label>Operational dependency <select id="o"><option>1</option><option>2</option><option>3</option><option selected>4</option><option>5</option></select></label><button onclick="go()">Score vendor</button><div id="out"></div><script>function go(){const v=['s','f','c','o'].map(id=>+document.getElementById(id).value);const w=[0.35,0.2,0.25,0.2];const sc=(v[0]*w[0]+v[1]*w[1]+v[2]*w[2]+v[3]*w[3]).toFixed(1);document.getElementById('out').textContent=`Weighted risk score: ${sc}/5 — ${sc>=3.5?'🔴 HIGH RISK':sc>=2.5?'🟡 MEDIUM':'🟢 LOW RISK'}\nRecommendation: ${sc>=3.5?'Require remediation plan or dual-vendor strategy':sc>=2.5?'Quarterly monitoring + contract SLAs':'Annual review sufficient'}\n\nFull vendor risk program: commercial@ziontechgroup.com`}</script><p><a href="https://ziontechgroup.com/apps/">← Zion App Network</a> · <a href="https://github.com/Zion-support/vendor-risk-scorecard">GitHub</a> · <a href="https://ziontechgroup.com/zion-ai-procurement/">Procurement</a></p></body></html>
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Review vendor risk | Zion Tech Group</title>
+<meta name="description" content="Rate each factor from 1 (low risk) to 5 (high). Use the result to plan a review.">
+<link rel="canonical" href="https://ziontechgroup.com/zion-app-network/lab/en/vendor-risk-scorecard.html">
+<link rel="alternate" hreflang="en" href="https://ziontechgroup.com/zion-app-network/lab/en/vendor-risk-scorecard.html">
+<link rel="alternate" hreflang="pt-BR" href="https://ziontechgroup.com/zion-app-network/lab/pt/vendor-risk-scorecard.html">
+<link rel="alternate" hreflang="es" href="https://ziontechgroup.com/zion-app-network/lab/es/vendor-risk-scorecard.html">
+<link rel="alternate" hreflang="fr" href="https://ziontechgroup.com/zion-app-network/lab/fr/vendor-risk-scorecard.html">
+<link rel="alternate" hreflang="de" href="https://ziontechgroup.com/zion-app-network/lab/de/vendor-risk-scorecard.html">
+<link rel="alternate" hreflang="x-default" href="https://ziontechgroup.com/zion-app-network/lab/en/vendor-risk-scorecard.html">
+<link rel="stylesheet" href="/zion-app-network/assets/network-guides.css">
+<link rel="stylesheet" href="/zion-app-network/assets/scenario.css">
+<script src="/zion-app-network/assets/scenario.js" defer></script>
+</head><body>
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="wrap top"><a class="brand" href="/en/">Zion Tech Group</a>
+<nav aria-label="Network directory">
+<a href="/zion-app-network/projects-en.html#p-vendor-risk-scorecard">Find an app by task</a>
+<a href="/apps-network/">Apps catalog</a>
+<a href="/en/discovery/#dq">Free Discovery</a>
+</nav></div>
+<nav class="wrap languages" aria-label="Language">
+<a href="/zion-app-network/lab/en/vendor-risk-scorecard.html" lang="en" hreflang="en" aria-current="page">English</a><a href="/zion-app-network/lab/pt/vendor-risk-scorecard.html" lang="pt-BR" hreflang="pt-BR">Português</a><a href="/zion-app-network/lab/es/vendor-risk-scorecard.html" lang="es" hreflang="es">Español</a><a href="/zion-app-network/lab/fr/vendor-risk-scorecard.html" lang="fr" hreflang="fr">Français</a><a href="/zion-app-network/lab/de/vendor-risk-scorecard.html" lang="de" hreflang="de">Deutsch</a>
+</nav></header>
+<main class="wrap" id="main" tabindex="-1">
+<div class="lab-heading"><p class="eyebrow">Vendor Risk Scorecard</p>
+<h1>Review vendor risk</h1>
+<p class="lead">Rate each factor from 1 (low risk) to 5 (high). Use the result to plan a review.</p></div>
+<div class="lab-grid">
+<form hidden data-model="risk" novalidate>
+<h2>Change the figures</h2>
+<div class="inputs">
+<label>Security<input type="number" id="s" required min="1" max="5" step="1" value="3" inputmode="numeric" aria-describedby="range0"><small id="range0">1 – 5</small></label>
+
+<label>Financial stability<input type="number" id="f" required min="1" max="5" step="1" value="2" inputmode="numeric" aria-describedby="range1"><small id="range1">1 – 5</small></label>
+
+<label>Compliance<input type="number" id="c" required min="1" max="5" step="1" value="3" inputmode="numeric" aria-describedby="range2"><small id="range2">1 – 5</small></label>
+
+<label>Operational dependency<input type="number" id="o" required min="1" max="5" step="1" value="4" inputmode="numeric" aria-describedby="range3"><small id="range3">1 – 5</small></label>
+</div>
+<div class="buttons"><button type="submit">Calculate</button><button type="reset">Reset example</button></div>
+<div id="out" class="reading" role="status" aria-live="polite" aria-atomic="true" data-error="Check the highlighted values. Use numbers within the indicated ranges.">
+<div class="metrics"><div><span>Weighted score / 5</span><strong>—</strong></div></div>
+<p hidden>Low. Schedule a yearly review.</p><p hidden>Medium. Review service levels quarterly.</p><p hidden>High. Request corrective actions and evaluate an alternative.</p>
+</div>
+
+</form>
+<aside id="task-example"><h2>Worked example</h2><p>Scores of 3, 2, 3 and 4 give 3.0 out of 5. Discuss the fallback plan with the vendor.</p>
+<h2>How the estimate works</h2><p>Weights are 35%, 20%, 25% and 20% in order. Review bands start at 2.5 and 3.5 after rounding to one decimal.</p>
+<p class="local">Your values stay in this tab. These examples use fictional inputs.</p></aside>
+</div>
+<section class="lab-more"><h2>Try another scenario</h2>
+<nav>
+<a href="/zion-app-network/lab/en/ai-cart-recovery.html">AI Cart Recovery →</a>
+<a href="/zion-app-network/lab/en/audit-readiness-copilot.html">Audit Readiness Copilot →</a>
+<a href="/zion-app-network/lab/en/policy-attestation-tracker.html">Policy Attestation Tracker →</a></nav>
+</section>
+<section class="lab-more"><h2>Related projects</h2>
+<nav><a href="/zion-ai-procurement/">Zion AI Procurement</a></nav></section></main>
+<footer><div class="wrap"><nav>
+<a href="/zion-app-network/projects-en.html#p-vendor-risk-scorecard">Find an app by task</a>
+
+<a href="/zion-app-network/collections-en.html#sept25-compliance">Privacy and governance</a>
+<a href="/zion-app-network/collections-en.html#wave2-sept23">Customer relationships and service</a>
+<a href="https://github.com/Zion-support/vendor-risk-scorecard" hreflang="en">Source on GitHub</a>
+<a href="mailto:commercial@ziontechgroup.com">commercial@ziontechgroup.com</a>
+</nav></div></footer>
+</body></html>
